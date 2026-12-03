@@ -5,16 +5,47 @@ import { servicios } from '../data/contenido';
 <section id="servicios">
   <div class="wrap">
     <h2 class="centro">ATENCIÓN GINECOLÓGICA PARA CADA ETAPA DE TU VIDA</h2>
-    <div class="grid cols">
-    {servicios.map((s) => (
-    <article>
-      <img class="foto" src={s.imagen} alt={s.alt} loading="lazy" />
-      <h3>{s.titulo}</h3>
-      <p>{s.texto}</p>
-      <ul>{s.lista.map((punto) => <li>{punto}</li>)}</ul>
-    </article>
-    ))}
+    <div class="lista">
+      {servicios.map((s) => (
+        <article>
+          <img class="foto" src={s.imagen} alt={s.alt} loading="lazy" />
+          <div class="cuerpo">
+            <h3>{s.titulo}</h3>
+            <p>{s.texto}</p>
+            <details>
+              <summary>Ver qué incluye</summary>
+              <ul>{s.lista.map((punto) => <li>{punto}</li>)}</ul>
+            </details>
+          </div>
+        </article>
+      ))}
     </div>
     <div class="centro"><BotonCita /></div>
   </div>
 </section>
+
+
+<style>
+  .lista { display: grid; align-items: start; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; margin: 2.5rem 0 3rem; }
+  article { display: flex; flex-direction: column; overflow: hidden; background: #ffffffa6; border-radius: 28px 0; box-shadow: 0 16px 40px #1800491a; }
+  .foto { max-width: none; aspect-ratio: 4 / 5; border-radius: 0; object-position: center top; }
+  .cuerpo { padding: 1.5rem; }
+  h3 { font-size: 1.45rem; margin-bottom: .75rem; }
+  details { margin-top: 1.25rem; border-top: 1px solid #5f3c8b33; }
+  summary { cursor: pointer; padding: .9rem 0 .4rem; color: var(--morado); font-weight: 700; }
+  summary:focus-visible { outline: 2px solid var(--morado); }
+  ul { list-style: none; }
+  li { position: relative; padding: .25rem 0 .25rem 1.1rem; }
+  li::before { content: ''; position: absolute; left: 0; top: .85em; width: 6px; height: 6px; border-radius: 50%; background: var(--morado); }
+
+  @media (max-width: 900px) {
+    .lista { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 601px) and (max-width: 900px) {
+    article { display: grid; grid-template-columns: 38% 1fr; }
+    .foto { height: 100%; min-height: 300px; aspect-ratio: auto; }
+  }
+  @media (max-width: 600px) {
+    .foto { aspect-ratio: 4 / 3; object-position: center 25%; }
+  }
+</style>
