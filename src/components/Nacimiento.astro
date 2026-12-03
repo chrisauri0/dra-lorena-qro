@@ -2,14 +2,14 @@
 import BotonCita from './BotonCita.astro';
 import { nacimiento } from '../data/contenido';
 ---
-<section class="claro" id="nacimiento">
+<section class="fondo-oscuro formas" id="nacimiento">
   <div class="wrap">
     <p class="ceja centro">Obstetricia</p>
     <h2 class="centro">Nacimiento respetado</h2>
     <p class="intro">El nacimiento es un momento único. Mi objetivo es acompañarte con una atención obstétrica individualizada, basada en evidencia científica, respetando tus decisiones informadas y favoreciendo el bienestar de mamá y bebé.</p>
     <div class="tres">
       <img class="foto" src="/images/fe185a9b77ce.webp" alt="Nacimiento en el quirófano" loading="lazy" />
-      <div class="pila">
+      <div class="pila pasos">
       {nacimiento.map((item) => (
         <div>
           <h3>{item.titulo}</h3>
@@ -19,6 +19,17 @@ import { nacimiento } from '../data/contenido';
       </div>
       <img class="foto" src="/images/957dd1eb7e29.webp" alt="Primer abrazo en la sala de partos" loading="lazy" />
     </div>
-    <div class="centro"><BotonCita /></div>
+    <div class="centro"><BotonCita variante="invertido" /></div>
   </div>
 </section>
+
+<style>
+  h2, h3 { color: #fff; }
+  .ceja { color: var(--rosa); }
+  .intro { color: #d9d6ff; }
+  .pasos { counter-reset: p; gap: 1.75rem; }
+  .pasos > div { position: relative; padding-left: 3.5rem; }
+  .pasos > div::before { counter-increment: p; content: counter(p); position: absolute; left: 0; top: 0; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid #ffffff59; font-family: Fraunces, serif; color: var(--rosa); }
+  .pasos p { color: #cfc9f5; font-size: .95rem; }
+  .foto { box-shadow: 0 24px 60px #00000066; }
+</style>

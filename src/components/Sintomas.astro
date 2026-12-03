@@ -1,13 +1,13 @@
 ---
 import { sintomas } from '../data/contenido';
 ---
-<section id="consulta">
+<section class="fondo-claro formas" id="consulta">
   <div class="wrap split">
     <div>
       <p class="ceja">Tu salud ginecológica</p>
       <h2>¿Cuándo acudir a consulta ginecológica?</h2>
       <p><strong>Si tienes síntomas como:</strong></p>
-      <div class="grid dos">
+      <div class="grid dos sintomas">
       {sintomas.map((item) => (
         <div>
           <h3>{item.titulo}</h3>
@@ -19,3 +19,10 @@ import { sintomas } from '../data/contenido';
     <img class="foto" src="/images/68ec8cdd6714.webp" alt="La doctora explicando el ciclo ovárico" loading="lazy" />
   </div>
 </section>
+
+<style>
+  .sintomas { counter-reset: s; gap: 1rem; }
+  .sintomas > div { position: relative; background: #fff; border-radius: 20px 0; padding: 1.25rem 1.25rem 1.25rem 3.6rem; box-shadow: 0 8px 24px #1800490d; border: 1px solid var(--borde); }
+  .sintomas > div::before { counter-increment: s; content: counter(s, decimal-leading-zero); position: absolute; left: 1.1rem; top: 1.15rem; font-family: Fraunces, serif; font-size: 1.15rem; color: var(--morado); }
+  .sintomas p { font-size: .95rem; }
+</style>

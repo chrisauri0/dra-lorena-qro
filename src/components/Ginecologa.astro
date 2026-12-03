@@ -4,7 +4,7 @@ import Formacion from './Formacion.astro';
 import { sitio } from '../data/sitio';
 const pilares = ['Atención personalizada', 'Diagnóstico y seguimiento', 'Tratamiento integral'];
 ---
-<section id="doctora">
+<section class="fondo-claro formas" id="doctora">
   <div class="wrap">
     <p class="ceja centro">Conoce a tu ginecóloga</p>
     <h2 class="centro">{sitio.nombre}</h2>
@@ -26,7 +26,7 @@ const pilares = ['Atención personalizada', 'Diagnóstico y seguimiento', 'Trata
 <style>
   .perfil { align-items: start; }
   .perfil .foto { position: sticky; top: 100px; }
-  .tarjeta { background: #ffffffb3; border-radius: 28px 0; gap: 1.1rem; }
+  .tarjeta { gap: 1.1rem; }
   h3 { font-size: 1.4rem; }
   .lead { font-family: Fraunces, serif; font-size: 1.2rem; line-height: 1.5; color: var(--morado); }
   .chips { margin: .5rem 0; }
