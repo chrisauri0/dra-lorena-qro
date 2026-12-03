@@ -1,0 +1,41 @@
+---
+import BotonCita from './BotonCita.astro';
+import { sitio, mapaUrl, mapaEmbed } from '../data/sitio';
+const d = sitio.direccion;
+---
+<section id="ubicacion">
+  <div class="wrap ubicacion">
+    <div>
+      <p class="ceja">Ubicación</p>
+      <h2>Te esperamos en {d.lugar}</h2>
+      <address>
+        {d.calle}<br />
+        {d.ciudad}<br />
+        <strong>{d.interior}</strong>
+      </address>
+      <p class="cita"><strong>Consulta con cita previa.</strong> Escríbenos por WhatsApp y te confirmamos el día y la hora.</p>
+      <div class="acciones">
+        <BotonCita />
+        <a class="btn linea" href={mapaUrl} target="_blank" rel="noopener">CÓMO LLEGAR</a>
+      </div>
+    </div>
+    <iframe
+      src={mapaEmbed}
+      title={`Mapa de ${d.lugar}`}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </div>
+</section>
+
+<style>
+  section { background: #fff; }
+  .ubicacion { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  address { margin: 1.5rem 0; font-size: 1.05rem; }
+  .cita { max-width: 42ch; margin-bottom: 1.75rem; }
+  .acciones { margin: 0; }
+  iframe { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 28px 0; background: var(--lila); box-shadow: 0 16px 40px #1800491a; }
+  @media (max-width: 900px) {
+    .ubicacion { grid-template-columns: 1fr; }
+  }
+</style>

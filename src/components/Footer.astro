@@ -1,0 +1,54 @@
+---
+import { sitio, secciones } from '../data/sitio';
+import { enlaceWhatsApp } from '../data/whatsapp';
+const d = sitio.direccion;
+const anio = new Date().getFullYear();
+---
+<footer class="pie">
+  <div class="wrap columnas">
+    <div class="marca">
+      <a class="logo" href="/#inicio"><img src="/images/0e7456ca7239.webp" alt={`${sitio.nombre}, inicio`} loading="lazy" /></a>
+      <p class="nombre">{sitio.nombre}</p>
+      <p>Ginecología y Obstetricia · Laparoscopía Ginecológica · Ginecología Endocrina</p>
+    </div>
+    <nav aria-label="Secciones">
+      <h2>Secciones</h2>
+      <ul>{secciones.map(([href, texto]) => <li><a href={href}>{texto}</a></li>)}</ul>
+    </nav>
+    <div>
+      <h2>Contacto</h2>
+      <ul>
+        <li><a href={enlaceWhatsApp()} target="_blank" rel="noopener" data-wa>WhatsApp: {sitio.telefonoVisible}</a></li>
+        <li>Consulta con cita previa</li>
+        <li>{d.lugar}, {d.interior}<br />{d.calle}, {d.ciudad}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>Cédula profesional: {sitio.cedulas} · Registro COFEPRIS: {sitio.cofepris}</p>
+    <p><a href="/aviso-de-privacidad">Aviso de privacidad</a> · © {anio} {sitio.nombre}</p>
+  </div>
+</footer>
+
+<style>
+  .pie { background: var(--tinta); color: #e6e3ff; padding: clamp(3rem, 6vw, 4.5rem) 0 2rem; font-size: .95rem; }
+  .columnas { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 2.5rem; }
+  .logo { display: inline-block; background: #f3f1ff; border-radius: 18px 0; padding: .6rem 1rem; margin-bottom: 1rem; }
+  .logo img { height: 44px; width: auto; }
+  .nombre { font-family: Fraunces, serif; font-size: 1.35rem; color: #fff; margin-bottom: .35rem; }
+  h2 { font-family: inherit; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #b9b0ea; margin-bottom: 1rem; }
+  ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+  a { color: #fff; text-decoration-color: #ffffff59; text-underline-offset: 4px; }
+  a:hover { text-decoration-color: #fff; }
+  a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #ffffff26; font-size: .85rem; color: #b9b0ea; }
+  @media (max-width: 900px) {
+    .columnas { grid-template-columns: 1fr 1fr; }
+    .marca { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .columnas { grid-template-columns: 1fr; }
+  }
+</style>

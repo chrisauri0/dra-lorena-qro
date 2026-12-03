@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { sitio } from '../data/sitio';
+
+const d = sitio.direccion;
+const actualizado = '3 de diciembre de 2026';
+// Si todavía no hay correo, las solicitudes se reciben por WhatsApp
+const medioContacto = sitio.correo
+  ? `el correo ${sitio.correo}`
+  : `WhatsApp al ${sitio.telefonoVisible}`;
+---
+<Layout
+  title={`Aviso de privacidad | ${sitio.nombre}`}
+  description={`Aviso de privacidad integral del consultorio de la ${sitio.nombre}.`}
+>
+  <Header />
+  <main class="legal-pagina">
+    <article class="wrap">
+      <p class="ceja">Documento legal</p>
+      <h1>Aviso de privacidad integral</h1>
+      <p class="fecha">Última actualización: {actualizado}</p>
+
+      <h2>1. Responsable</h2>
+      <p>{sitio.nombre}, médica especialista en Ginecología y Obstetricia, con domicilio en {d.lugar}, {d.calle}, {d.ciudad}, {d.interior}, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
+
+      <h2>2. Datos que recabamos</h2>
+      <p>Para las finalidades de este aviso podemos recabar:</p>
+      <ul>
+        <li><strong>Identificación y contacto:</strong> nombre, edad, fecha de nacimiento, teléfono, correo electrónico y domicilio.</li>
+        <li><strong>Facturación:</strong> RFC, razón social, régimen fiscal y domicilio fiscal, cuando solicites factura.</li>
+        <li><strong>Datos sensibles de salud:</strong> motivo de consulta, antecedentes médicos, ginecológicos y obstétricos, resultados de estudios, diagnósticos y tratamientos.</li>
+      </ul>
+      <p>Los datos de salud se consideran sensibles; para tratarlos recabamos tu consentimiento expreso y por escrito en el consultorio. Recabamos tus datos directamente de ti, en consulta, por teléfono o por WhatsApp.</p>
+
+      <h2>3. Finalidades</h2>
+      <p>Usamos tus datos para:</p>
+      <ul>
+        <li>Agendar, confirmar y dar seguimiento a tus citas.</li>
+        <li>Brindarte atención médica, realizar estudios y procedimientos, y dar seguimiento a tu tratamiento.</li>
+        <li>Integrar y conservar tu expediente clínico conforme a la normatividad sanitaria aplicable.</li>
+        <li>Emitir facturas y comprobantes de pago.</li>
+        <li>Coordinar estudios, interconsultas, hospitalización o procedimientos con laboratorios, gabinetes y hospitales, cuando tu atención lo requiera.</li>
+      </ul>
+      <p>No utilizamos tus datos con fines publicitarios ni los vendemos a terceros.</p>
+
+      <h2>4. Transferencias</h2>
+      <p>Tus datos podrán compartirse sin requerir tu consentimiento adicional cuando sea necesario para tu atención médica o lo exija la ley, por ejemplo con:</p>
+      <ul>
+        <li>Laboratorios, gabinetes de imagen y hospitales que participen en tu atención.</li>
+        <li>Aseguradoras, cuando tú solicites el trámite de un seguro de gastos médicos.</li>
+        <li>Autoridades sanitarias, judiciales o administrativas que lo requieran conforme a la ley.</li>
+      </ul>
+
+      <h2>5. Derechos ARCO y revocación del consentimiento</h2>
+      <p>Puedes solicitar en cualquier momento el acceso, rectificación, cancelación u oposición al tratamiento de tus datos (derechos ARCO), así como revocar tu consentimiento o limitar su uso. Envía tu solicitud a través de {medioContacto}, indicando tu nombre, un medio para responderte, el derecho que deseas ejercer y, en su caso, los documentos que acrediten tu identidad.</p>
+      <p>Responderemos dentro de los plazos que establece la ley. Algunos datos del expediente clínico deben conservarse durante el tiempo que exige la normatividad sanitaria, aun cuando solicites su cancelación.</p>
+
+      <h2>6. Este sitio web</h2>
+      <p>Este sitio no tiene formularios ni recaba datos personales directamente. Al usarlo, ten en cuenta que:</p>
+      <ul>
+        <li>Los botones de cita abren <strong>WhatsApp</strong>; la conversación se rige también por las políticas de privacidad de WhatsApp.</li>
+        <li>El mapa de ubicación lo proporciona <strong>Google Maps</strong>, que puede usar cookies propias conforme a sus políticas.</li>
+      </ul>
+      <p>Si en el futuro se incorporan herramientas de medición o publicidad, este aviso se actualizará para informarlo.</p>
+
+      <h2>7. Cambios a este aviso</h2>
+      <p>Este aviso puede modificarse por cambios legales o en nuestros servicios. Cualquier cambio se publicará en esta página con su fecha de actualización.</p>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .legal-pagina { background: #fff; padding: clamp(3rem, 7vw, 5rem) 0; }
+  article { max-width: 760px; }
+  h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); margin-bottom: .5rem; }
+  .fecha { color: var(--morado); margin-bottom: 2.5rem; }
+  h2 { font-size: 1.4rem; margin: 2.25rem 0 .75rem; }
+  p, ul { margin-bottom: 1rem; }
+  ul { padding-left: 1.25rem; }
+  li { margin-bottom: .4rem; }
+</style>

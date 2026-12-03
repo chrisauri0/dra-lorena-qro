@@ -1,13 +1,13 @@
 ---
 import BotonCita from './BotonCita.astro';
-const mapa = 'https://www.google.com/maps/search/?api=1&query=' +
-  encodeURIComponent('Torre Médica Santiago, Camino a los Olvera 315, Corregidora, Querétaro');
+import { sitio, mapaUrl } from '../data/sitio';
+const d = sitio.direccion;
 ---
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div class="hero-texto">
       <p class="ceja">Ginecología y Obstetricia en Querétaro</p>
-      <h1>Dra. Lorena Candelas Huerta</h1>
+      <h1>{sitio.nombre}</h1>
       <ul class="chips">
         <li>Ginecología y Obstetricia</li>
         <li>Laparoscopía Ginecológica</li>
@@ -15,14 +15,14 @@ const mapa = 'https://www.google.com/maps/search/?api=1&query=' +
       </ul>
       <div class="acciones">
         <BotonCita />
-        <a class="btn linea" href={mapa} target="_blank" rel="noopener">CÓMO LLEGAR</a>
+        <a class="btn linea" href={mapaUrl} target="_blank" rel="noopener">CÓMO LLEGAR</a>
       </div>
       <address>
-        <strong>Torre Médica Santiago</strong><br />
-        Camino a los Olvera 315, Colinas del Bosque, Corregidora, 76904, Qro.<br />
-        Piso 2, Módulo I, Consultorio 22
+        <strong>{d.lugar}</strong><br />
+        {d.calle}, {d.ciudad}<br />
+        {d.interior}
       </address>
     </div>
-    <img class="foto hero-foto" src="/images/be28281af157.webp" alt="Dra. Lorena Candelas Huerta" fetchpriority="high" />
+    <img class="foto hero-foto" src="/images/be28281af157.webp" alt={sitio.nombre} fetchpriority="high" />
   </div>
 </section>

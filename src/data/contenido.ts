@@ -44,7 +44,7 @@ export const servicios = [
   {
     "imagen": "/images/304a4d7f4b78.webp",
     "alt": "Profesional manejando ecógrafo en clínica",
-    "titulo": "GINECOLOGÍA Y OBSTETRICIA",
+    "titulo": "Ginecología y obstetricia",
     "texto": "Prevención, diagnóstico y tratamiento de los principales problemas de la mujer.",
     "lista": [
       "Revisión ginecológica",
@@ -59,7 +59,7 @@ export const servicios = [
   {
     "imagen": "/images/e2ed709ed965.webp",
     "alt": "Profesional médica en cirugía",
-    "titulo": "CIRUGÍA GINECOLÓGICA LAPAROSCÓPICA",
+    "titulo": "Cirugía ginecológica laparoscópica",
     "texto": "Valoración y tratamiento quirúrgico de enfermedades de útero y ovarios mediante cirugía laparoscópica o cirugía abierta cuando esté indicado.",
     "lista": [
       "Miomas",
@@ -74,7 +74,7 @@ export const servicios = [
   {
     "imagen": "/images/9c66ed42607b.webp",
     "alt": "Dra. Lorena Candelas Huerta en consulta",
-    "titulo": "PROCEDIMIENTOS GINECOLÓGICOS AMBULATORIOS",
+    "titulo": "Procedimientos ginecológicos ambulatorios",
     "texto": "Procedimientos de baja complejidad que se pueden realizar en consultorio como:",
     "lista": [
       "Retiro de verrugas",
@@ -89,10 +89,16 @@ export const servicios = [
 ];
 
 export const evaluaciones = [
-  "Historia clínica, revisión de antecedentes, síntomas y factores relevantes para establecer un plan de evaluación y seguimiento.",
   "Ultrasonido ginecológico y obstétrico",
   "Colposcopia y papanicolaou",
   "Cultivos y biopsias"
+];
+
+export const confianza = [
+  { "dato": "CMGO", "texto": "Certificada por el Consejo Mexicano de Ginecología y Obstetricia" },
+  { "dato": "+10 años", "texto": "de experiencia en medicina privada" },
+  { "dato": "Laparoscopía", "texto": "Formación en cirugía ginecológica laparoscópica" },
+  { "dato": "Endocrinología", "texto": "Formación en endocrinología ginecológica" }
 ];
 
 export const formacion = [

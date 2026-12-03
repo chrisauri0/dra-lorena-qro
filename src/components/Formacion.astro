@@ -1,23 +1,52 @@
 ---
 import { formacion } from '../data/contenido';
+const pasos = formacion.map((f) => {
+  const [escuela, anio] = f.texto.split(' · ');
+  return { titulo: f.titulo, escuela, anio };
+});
 ---
-<footer>
-  <div class="wrap centro">
-    <h2>FORMACIÓN ACADÉMICA</h2>
-    <div class="grid cuatro">
-        {formacion.map((item) => (
-          <div>
-            <h3>{item.titulo}</h3>
-            <p>{item.texto}</p>
-          </div>
-        ))}
-    </div>
-    <hr />
-    <div class="grid cuatro">
-      <div><p>Experiencia de más de 10 años en medicina privada</p></div>
-      <div><p>Certificada por el Consejo Mexicano de Ginecología y Obstetricia (CMGO)</p></div>
-      <div><h3>CÉDULA PROFESIONAL</h3><p>09271252 · 6319921</p></div>
-      <div><h3>REGISTRO COFEPRIS</h3><p>2522015036X00105</p></div>
-    </div>
-  </div>
-</footer>
+<div class="formacion" id="formacion">
+  <h3 class="titulo">Formación académica</h3>
+  <ol>
+    {pasos.map((p) => (
+      <li>
+        <span class="anio">{p.anio}</span>
+        <div>
+          <h3>{p.titulo}</h3>
+          <p>{p.escuela}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <dl>
+    <div><dt>Experiencia</dt><dd>Más de 10 años en medicina privada</dd></div>
+    <div><dt>Certificación</dt><dd>Consejo Mexicano de Ginecología y Obstetricia (CMGO)</dd></div>
+    <div><dt>Cédula profesional</dt><dd>09271252 · 6319921</dd></div>
+    <div><dt>Registro COFEPRIS</dt><dd>2522015036X00105</dd></div>
+  </dl>
+</div>
+
+<style>
+  .formacion { max-width: 920px; margin: clamp(3rem, 8vw, 6rem) auto 0; }
+  .titulo { text-align: center; margin-bottom: 2.5rem; font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+  ol { list-style: none; width: fit-content; max-width: 100%; margin-inline: auto; }
+  li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 2.5rem; }
+  .anio { font-family: Fraunces, serif; font-size: 1.4rem; color: var(--morado); text-align: right; line-height: 1.3; }
+  li > div { position: relative; padding: 0 0 2rem 2rem; border-left: 2px solid #5f3c8b4d; }
+  li > div::before { content: ''; position: absolute; left: -8px; top: .4rem; width: 14px; height: 14px; border-radius: 50%; background: var(--morado); box-shadow: 0 0 0 4px #ffffffb3; }
+  li:last-child > div { border-left-color: transparent; padding-bottom: 0; }
+  h3 { font-size: 1.25rem; }
+  p { font-size: 1.05rem; }
+  dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 3.5rem; }
+  dl > div { background: #ffffffa6; border-radius: 22px 0; padding: 1.25rem 1.5rem; }
+  dt { color: var(--morado); font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .35rem; }
+  @media (max-width: 600px) {
+    li { display: block; position: relative; margin-left: .5rem; padding: 0 0 1.75rem 1.75rem; border-left: 2px solid #5f3c8b4d; }
+    li::before { content: ''; position: absolute; left: -8px; top: .3rem; width: 14px; height: 14px; border-radius: 50%; background: var(--morado); box-shadow: 0 0 0 4px #ffffffb3; }
+    li:last-child { border-left-color: transparent; padding-bottom: 0; }
+    .anio { display: block; text-align: left; font-size: 1.15rem; }
+    li > div { padding: 0; border: 0; }
+    li > div::before { display: none; }
+    dl { grid-template-columns: 1fr; }
+  }
+</style>

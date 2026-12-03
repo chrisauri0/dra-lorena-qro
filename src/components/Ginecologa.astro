@@ -1,18 +1,36 @@
 ---
 import BotonCita from './BotonCita.astro';
+import Formacion from './Formacion.astro';
+import { sitio } from '../data/sitio';
+const pilares = ['Atención personalizada', 'Diagnóstico y seguimiento', 'Tratamiento integral'];
 ---
 <section id="doctora">
   <div class="wrap">
-    <p class="sobretitulo">CONOCE A TU GINECÓLOGA</p>
-    <h2 class="centro">Dra. Lorena Candelas Huerta</h2>
-    <div class="split">
-      <img class="foto" src="/images/3a031a7924f6.webp" alt="Retrato profesional de la ginecóloga en blanco y negro" loading="lazy" />
+    <p class="ceja centro">Conoce a tu ginecóloga</p>
+    <h2 class="centro">{sitio.nombre}</h2>
+    <div class="split perfil">
+      <img class="foto" src="/images/3a031a7924f6.webp" alt={`Retrato de la ${sitio.nombre}`} loading="lazy" />
       <div class="tarjeta">
-        <h3>Especialista en Ginecología y Obstetricia<br />Formación en Laparoscopía Ginecológica y Endocrinología Ginecológica.</h3>
+        <h3>Especialista en Ginecología y Obstetricia, con formación en Laparoscopía Ginecológica y Endocrinología Ginecológica.</h3>
+        <p class="lead">Cada paciente y cada etapa de la vida requieren una valoración diferente. Mi objetivo es escuchar el motivo de consulta, integrar tus antecedentes, exploración y estudios para establecer un diagnóstico y ofrecerte las alternativas de tratamiento más adecuadas para tu caso con enfoque en medicina basada en evidencias.</p>
         <p>Mi práctica está enfocada en la atención integral de la salud de la mujer, desde la prevención hasta el diagnóstico y tratamiento de enfermedades ginecológicas que pueden requerir manejo médico o quirúrgico; así como llevar control prenatal y vigilancia del embarazo.</p>
         <p>Mi formación en laparoscopía ginecológica y endocrinología ginecológica me permite integrar diferentes alternativas de diagnóstico y tratamiento hormonal, quirúrgico y preventivo.</p>
-        <div class="centro"><BotonCita /></div>
+        <ul class="chips">{pilares.map((p) => <li>{p}</li>)}</ul>
+        <div><BotonCita /></div>
       </div>
     </div>
+    <Formacion />
   </div>
 </section>
+
+<style>
+  .perfil { align-items: start; }
+  .perfil .foto { position: sticky; top: 100px; }
+  .tarjeta { background: #ffffffb3; border-radius: 28px 0; gap: 1.1rem; }
+  h3 { font-size: 1.4rem; }
+  .lead { font-family: Fraunces, serif; font-size: 1.2rem; line-height: 1.5; color: var(--morado); }
+  .chips { margin: .5rem 0; }
+  @media (max-width: 900px) {
+    .perfil .foto { position: static; }
+  }
+</style>

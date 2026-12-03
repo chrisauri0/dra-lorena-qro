@@ -1,9 +1,10 @@
 ---
-import { servicios } from '../data/contenido';
+import { servicios, evaluaciones } from '../data/contenido';
 ---
 <section id="servicios">
   <div class="wrap">
-    <h2 class="centro">ATENCIÓN GINECOLÓGICA PARA CADA ETAPA DE TU VIDA</h2>
+    <p class="ceja centro">Servicios</p>
+    <h2 class="centro">Atención ginecológica para cada etapa de tu vida</h2>
     <div class="lista">
       {servicios.map((s) => (
         <article>
@@ -36,7 +37,15 @@ import { servicios } from '../data/contenido';
   li { position: relative; padding: .25rem 0 .25rem 1.1rem; }
   li::before { content: ''; position: absolute; left: 0; top: .85em; width: 6px; height: 6px; border-radius: 50%; background: var(--morado); }
 
+  .consulta { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; align-items: center; padding: clamp(1.5rem, 4vw, 2.5rem); background: #fff; border-radius: 28px 0; }
+  .consulta h3 { font-size: 1.5rem; }
+  .consulta .chips { margin: 0; }
+  .consulta .chips li { background: var(--lila); }
+  .consulta .chips li::before { display: none; }
+  .consulta li { padding: .5rem 1.1rem; }
+
   @media (max-width: 900px) {
+    .consulta { grid-template-columns: 1fr; }
     .lista { grid-template-columns: 1fr; }
   }
   @media (min-width: 601px) and (max-width: 900px) {

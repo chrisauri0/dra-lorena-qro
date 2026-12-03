@@ -8,9 +8,9 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { font-family: 'Wix Madefor Display', sans-serif; color: var(--tinta); background: var(--lila); line-height: 1.55; font-size: 1.0625rem; }
-h1, h2, h3, address, .pilar, .sobretitulo, .evaluaciones p { font-family: Fraunces, serif; font-weight: 400; line-height: 1.2; }
+h1, h2, h3 { font-family: Fraunces, serif; font-weight: 400; line-height: 1.2; }
 h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); }
-h2 { font-size: clamp(1.8rem, 4.2vw, 3.4rem); margin-bottom: 1.5rem; }
+h2 { font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 1.5rem; text-wrap: balance; }
 h3 { font-size: 1.2rem; margin-bottom: .4rem; }
 img { display: block; max-width: 100%; }
 section { padding: clamp(3rem, 7vw, 6rem) 0; background: radial-gradient(circle at 15% 90%, #c6c1ed99, transparent 55%); }
@@ -32,23 +32,8 @@ section { padding: clamp(3rem, 7vw, 6rem) 0; background: radial-gradient(circle 
 .tres { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 2rem; align-items: center; margin-bottom: 3rem; }
 
 .claro { background: radial-gradient(circle at 10% 80%, #fff, var(--lila) 60%); }
-.medio { background: linear-gradient(var(--lila-2), var(--lila) 70%, #fff); }
-.degradado { background: linear-gradient(#fff, var(--lila) 45%, var(--lila-3)); }
-.evaluaciones p { text-align: center; font-size: 1.35rem; padding: 1.25rem 1.5rem; border-radius: 22px 0; background: #fff; }
-.evaluaciones p:nth-child(2) { background: #d2d9f4; }
-.evaluaciones p:nth-child(3) { background: var(--lila-2); }
-.evaluaciones p:nth-child(4) { background: var(--lila-3); }
-.evaluaciones .btn { align-self: center; }
-.pilar { font-size: 1.6rem; font-weight: 600; margin-bottom: 1.75rem; }
-.sobretitulo { text-align: center; font-size: 1.7rem; margin-bottom: .5rem; }
-.tarjeta { background: var(--lila-2); padding: clamp(1.5rem, 4vw, 3rem); display: flex; flex-direction: column; gap: 1.5rem; }
+.tarjeta { background: var(--lila-2); border-radius: 28px 0; padding: clamp(1.5rem, 4vw, 3rem); display: flex; flex-direction: column; gap: 1.5rem; }
 
-footer { padding: 4rem 0; background: linear-gradient(#b3acd6, var(--lila)); font-size: .95rem; }
-footer h2 { font-size: 1.8rem; letter-spacing: .05em; }
-footer h3 { font-family: inherit; font-size: 1rem; font-weight: 700; }
-.cuatro { display: flex; flex-wrap: wrap; justify-content: center; }
-.cuatro > div { flex: 0 1 250px; }
-hr { border: 0; border-top: 1px solid var(--lila-3); margin: 2.5rem 0; }
 
 @media (max-width: 800px) {
   .tres { grid-template-columns: 1fr; }
