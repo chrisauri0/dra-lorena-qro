@@ -1,0 +1,31 @@
+---
+import { siWhatsapp } from 'simple-icons';
+import { enlaceWhatsApp } from '../data/whatsapp';
+---
+<a class="flotante" href={enlaceWhatsApp()} target="_blank" rel="noopener" data-wa>
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+    <path d={siWhatsapp.path} />
+  </svg>
+  <span>Agendar cita por WhatsApp</span>
+</a>
+
+<script>
+  import { enlaceWhatsApp, mensajePara } from '../data/whatsapp';
+  const href = enlaceWhatsApp(mensajePara(window.location.search));
+  document.querySelectorAll<HTMLAnchorElement>('a[data-wa]').forEach((a) => (a.href = href));
+</script>
+
+<style>
+  .flotante { display: none; }
+  @media (max-width: 900px) {
+    .flotante {
+      display: flex; align-items: center; justify-content: center; gap: .6rem;
+      position: fixed; z-index: 20;
+      left: 1rem; right: 1rem; bottom: calc(.75rem + env(safe-area-inset-bottom));
+      padding: 1rem; font-weight: 700; text-decoration: none;
+      color: #fff; background: #0f7a43; border-radius: 99px; box-shadow: 0 10px 30px #18004959;
+    }
+    svg { flex: none; }
+    :global(body) { padding-bottom: 5.5rem; }
+  }
+</style>
