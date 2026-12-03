@@ -1,0 +1,27 @@
+---
+// Le dice a Google, en su formato, quién es la doctora y dónde atiende
+import { sitio, mapaUrl } from '../data/sitio';
+const d = sitio.direccion;
+const datos = {
+  '@context': 'https://schema.org',
+  '@type': 'Physician',
+  name: sitio.nombre,
+  description: 'Ginecología y obstetricia, cirugía ginecológica laparoscópica y endocrinología ginecológica en Querétaro.',
+  url: new URL('/', Astro.site).href,
+  image: new URL('/og.jpg', Astro.site).href,
+  logo: new URL('/icon-512.png', Astro.site).href,
+  telephone: sitio.telefono,
+  medicalSpecialty: ['Gynecologic', 'Obstetric'],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${d.calle}, ${d.lugar}, ${d.interior}`,
+    addressLocality: d.municipio,
+    addressRegion: d.estado,
+    postalCode: d.cp,
+    addressCountry: 'MX',
+  },
+  areaServed: 'Querétaro',
+  hasMap: mapaUrl,
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(datos)} />

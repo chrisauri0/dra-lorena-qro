@@ -1,4 +1,10 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
-// Cuando haya dominio: defineConfig({ site: 'https://dominio.com' })
-export default defineConfig({});
+export default defineConfig({
+  // TODO: dominio definitivo. Mientras no exista, usa la URL que te dé Netlify (xxx.netlify.app)
+  site: 'https://dralorenacandelas.com',
+  trailingSlash: 'never',
+  build: { format: 'file' },
+  integrations: [sitemap()],
+});
