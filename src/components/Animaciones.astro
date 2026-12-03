@@ -1,0 +1,103 @@
+---
+// Animaciones de toda la página. Para apagarlas, quita <Animaciones /> del Layout.
+---
+<script>
+  // Elementos que aparecen al hacer scroll
+  const SUELTOS = [
+    'section h2', 'section .ceja', '.intro', '#consulta > .wrap > div > p',
+    '#consulta .foto', '#nacimiento .foto', '#doctora .perfil .foto', '#doctora .tarjeta',
+    '#formacion .titulo', '#servicios .consulta', '#ubicacion address', '#ubicacion .cita',
+    '#ubicacion .acciones', '#ubicacion iframe',
+  ].join(', ');
+  // Grupos que aparecen uno tras otro
+  const GRUPOS = [
+    '.confianza li', '.sintomas > div', '#servicios article', '.pasos > div',
+    '#formacion li', '#formacion dl > div',
+  ].join(', ');
+
+  const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reducir && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        if (!e.isIntersecting) continue;
+        const el = e.target;
+        el.classList.add('visible');
+        io.unobserve(el);
+        // Al terminar, se limpian las clases para no estorbar los efectos de hover
+        el.addEventListener('transitionend', () => el.classList.remove('revelar', 'visible'), { once: true });
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+    const preparar = (el, i) => {
+      // Lo que ya está en pantalla al cargar no se esconde
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+      el.style.setProperty('--i', String(Math.min(i, 6)));
+      el.classList.add('revelar');
+      io.observe(el);
+    };
+
+    document.querySelectorAll(SUELTOS).forEach((el) => preparar(el, 0));
+    document.querySelectorAll(GRUPOS).forEach((el) => {
+      const hermanos = Array.from(el.parentElement ? el.parentElement.children : []);
+      preparar(el, hermanos.indexOf(el));
+    });
+  }
+
+  // Sombra en el header al bajar
+  const barra = document.querySelector('.barra');
+  if (barra) {
+    const sombra = () => barra.classList.toggle('con-sombra', window.scrollY > 8);
+    window.addEventListener('scroll', sombra, { passive: true });
+    sombra();
+  }
+</script>
+
+<style is:global>
+  .barra { transition: box-shadow .3s; }
+  .barra.con-sombra { box-shadow: 0 6px 24px #18004914; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Aparecer al hacer scroll */
+    .revelar {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .7s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+      transition-delay: calc(var(--i, 0) * 90ms);
+    }
+    .revelar.visible { opacity: 1; transform: none; }
+
+    /* Línea de tiempo: cada estudio se "dibuja" de arriba hacia abajo */
+    #formacion li.revelar { transform: none; transition: opacity .7s ease; transition-delay: calc(var(--i, 0) * 120ms); }
+    #formacion li.revelar > * { clip-path: inset(0 0 100% -24px); transition: clip-path .7s ease; transition-delay: inherit; }
+    #formacion li.revelar.visible > * { clip-path: inset(0 0 0 -24px); }
+
+    /* Entrada de la portada */
+    @keyframes entrar { from { opacity: 0; transform: translateY(18px); } }
+    @keyframes entrar-foto { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+    .hero-texto > * { animation: entrar .8s cubic-bezier(.2, .7, .2, 1) both; }
+    .hero-texto > :nth-child(2) { animation-delay: .08s; }
+    .hero-texto > :nth-child(3) { animation-delay: .16s; }
+    .hero-texto > :nth-child(4) { animation-delay: .24s; }
+    .hero-texto > :nth-child(5) { animation-delay: .32s; }
+    .hero-foto { animation: entrar-foto 1s .15s cubic-bezier(.2, .7, .2, 1) both; }
+
+    /* Formas de fondo flotando lento */
+    @keyframes flotar { 50% { transform: translate(14px, -18px) rotate(10deg); } }
+    .formas::before { animation: flotar 16s ease-in-out infinite; }
+    .formas::after { animation: flotar 20s ease-in-out -6s infinite reverse; }
+
+    /* Hover en tarjetas */
+    #servicios article, .sintomas > div { transition: transform .35s ease, box-shadow .35s ease; }
+    #servicios article:hover, .sintomas > div:hover { transform: translateY(-6px); box-shadow: 0 24px 50px #1800491f; }
+    #servicios article .foto { transition: transform .6s ease; }
+    #servicios article:hover .foto { transform: scale(1.05); }
+
+    /* Botón flotante de WhatsApp */
+    @keyframes subir { from { opacity: 0; transform: translateY(120%); } }
+    .flotante { animation: subir .6s .8s cubic-bezier(.2, .7, .2, 1) both; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
