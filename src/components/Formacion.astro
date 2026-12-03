@@ -1,0 +1,23 @@
+---
+import { formacion } from '../data/contenido';
+---
+<footer>
+  <div class="wrap centro">
+    <h2>FORMACIÓN ACADÉMICA</h2>
+    <div class="grid cuatro">
+        {formacion.map((item) => (
+          <div>
+            <h3>{item.titulo}</h3>
+            <p>{item.texto}</p>
+          </div>
+        ))}
+    </div>
+    <hr />
+    <div class="grid cuatro">
+      <div><p>Experiencia de más de 10 años en medicina privada</p></div>
+      <div><p>Certificada por el Consejo Mexicano de Ginecología y Obstetricia (CMGO)</p></div>
+      <div><h3>CÉDULA PROFESIONAL</h3><p>09271252 · 6319921</p></div>
+      <div><h3>REGISTRO COFEPRIS</h3><p>2522015036X00105</p></div>
+    </div>
+  </div>
+</footer>

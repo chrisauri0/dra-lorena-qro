@@ -1,0 +1,20 @@
+---
+import BotonCita from './BotonCita.astro';
+import { servicios } from '../data/contenido';
+---
+<section>
+  <div class="wrap">
+    <h2 class="centro">ATENCIÓN GINECOLÓGICA PARA CADA ETAPA DE TU VIDA</h2>
+    <div class="grid cols">
+    {servicios.map((s) => (
+    <article>
+      <img class="foto" src={s.imagen} alt={s.alt} loading="lazy" />
+      <h3>{s.titulo}</h3>
+      <p>{s.texto}</p>
+      <ul>{s.lista.map((punto) => <li>{punto}</li>)}</ul>
+    </article>
+    ))}
+    </div>
+    <div class="centro"><BotonCita /></div>
+  </div>
+</section>

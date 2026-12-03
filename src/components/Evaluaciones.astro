@@ -1,0 +1,16 @@
+---
+import BotonCita from './BotonCita.astro';
+import { evaluaciones } from '../data/contenido';
+---
+<section class="medio">
+  <div class="wrap">
+    <h2 class="centro">Evaluaciones disponibles durante tu consulta</h2>
+    <div class="split">
+      <div class="pila evaluaciones">
+        {evaluaciones.map((texto) => <p>{texto}</p>)}
+        <BotonCita />
+      </div>
+      <img class="foto" src="/images/e4a2234292f4.webp" alt="Ultrasonido en consultorio" loading="lazy" />
+    </div>
+  </div>
+</section>
