@@ -1,0 +1,17 @@
+---
+import { sitio } from '../data/sitio';
+const enlaces = [
+  ['#consulta', 'Consulta'],
+  ['#nacimiento', 'Nacimiento respetado'],
+  ['#servicios', 'Servicios'],
+  ['#doctora', 'La doctora'],
+];
+---
+<header class="barra">
+  <div class="wrap barra-in">
+    <a href="#inicio"><img src="/images/0e7456ca7239.webp" alt={`${sitio.nombre}, inicio`} /></a>
+    <nav aria-label="Principal">
+      {enlaces.map(([href, texto]) => <a href={href}>{texto}</a>)}
+    </nav>
+  </div>
+</header>

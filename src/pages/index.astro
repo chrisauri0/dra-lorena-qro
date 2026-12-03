@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Sintomas from '../components/Sintomas.astro';
 import Nacimiento from '../components/Nacimiento.astro';
@@ -13,8 +14,9 @@ import Formacion from '../components/Formacion.astro';
   title="Dra. Lorena Candelas Huerta | Ginecología y Obstetricia en Querétaro"
   description="Ginecología, obstetricia, laparoscopía y endocrinología ginecológica en Torre Médica Santiago, Corregidora, Querétaro. Agenda tu cita."
 >
-  <Hero />
+  <Header />
   <main>
+    <Hero />
     <Sintomas />
     <Nacimiento />
     <Servicios />
