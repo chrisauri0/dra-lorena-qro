@@ -9,7 +9,9 @@ interface Props {
   imagen?: string;
 }
 const { title, description, imagen = '/og.jpg' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Con build.format 'file' la ruta llega como /index.html: se limpia para la URL canónica
+const ruta = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(ruta, Astro.site).href;
 const imagenUrl = new URL(imagen, Astro.site).href;
 ---
 <!doctype html>
