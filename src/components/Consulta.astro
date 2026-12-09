@@ -1,0 +1,63 @@
+---
+import BotonCita from './BotonCita.astro';
+import { pasosConsulta, preparacion } from '../data/contenido';
+---
+<section class="fondo-consulta" id="tu-consulta">
+  <div class="wrap">
+    <p class="ceja centro">Tu consulta</p>
+    <h2 class="centro">¿Cómo es una consulta ginecológica?</h2>
+    <p class="intro centro">Cada consulta se adapta a lo que necesitas. En general, así es una consulta conmigo:</p>
+
+    <ol class="proceso">
+      {pasosConsulta.map((p, i) => (
+        <li>
+          <span class="num">{i + 1}</span>
+          <h3>{p.titulo}</h3>
+          <p>{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="preparar">
+      <div>
+        <h3>Para tu consulta, te recomiendo llevar</h3>
+        <ul>{preparacion.llevar.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div>
+        <h3>Si te vas a realizar papanicolaou</h3>
+        <ul>{preparacion.papanicolaou.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div class="cta"><BotonCita /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proceso { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; margin-bottom: 3rem; position: relative; }
+  .proceso::before { content: ''; position: absolute; top: 1.4rem; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, transparent, #5f3c8b4d 10%, #5f3c8b4d 90%, transparent); z-index: 0; }
+  .proceso li { position: relative; z-index: 1; text-align: center; }
+  .num { display: inline-grid; place-items: center; width: 2.8rem; height: 2.8rem; margin-bottom: 1rem; border-radius: 50%; background: var(--acento-claro); color: #fff; font-family: Fraunces, serif; font-size: 1.2rem; box-shadow: 0 0 0 6px var(--fondo); }
+  .proceso h3 { font-size: 1.2rem; }
+  .proceso p { font-size: .95rem; }
+
+  .preparar { display: grid; grid-template-columns: 1fr 1fr auto; gap: 2rem 3rem; align-items: center; background: #fff; border-radius: var(--radio); padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: var(--sombra); }
+  .preparar h3 { font-size: 1.2rem; margin-bottom: .75rem; }
+  .preparar ul { list-style: none; display: flex; flex-direction: column; gap: .4rem; font-size: .95rem; }
+  .preparar li { position: relative; padding-left: 1.5rem; }
+  .preparar li::before { content: ''; position: absolute; left: 0; top: .45em; width: .55rem; height: .3rem; border-left: 2px solid var(--morado); border-bottom: 2px solid var(--morado); transform: rotate(-45deg); }
+
+  @media (max-width: 1000px) {
+    .preparar { grid-template-columns: 1fr 1fr; }
+    .cta { grid-column: 1 / -1; text-align: center; }
+  }
+  @media (max-width: 900px) {
+    .proceso { grid-template-columns: 1fr; gap: 0; max-width: 560px; margin-inline: auto; }
+    .proceso::before { top: 0; bottom: 0; left: 1.4rem; right: auto; width: 2px; height: auto; background: #5f3c8b4d; }
+    .proceso li { display: grid; grid-template-columns: 2.8rem 1fr; column-gap: 1.25rem; text-align: left; padding-bottom: 1.75rem; }
+    .num { grid-row: span 2; margin: 0; }
+  }
+  @media (max-width: 600px) {
+    .preparar { grid-template-columns: 1fr; }
+    .cta .btn { width: 100%; text-align: center; }
+  }
+</style>

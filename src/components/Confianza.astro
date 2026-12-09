@@ -1,31 +1,31 @@
----
-import { confianza } from '../data/contenido';
----
-<div class="confianza">
-  <ul class="wrap">
-    {confianza.map((c) => (
-      <li>
-        <strong>{c.dato}</strong>
-        <span>{c.texto}</span>
-      </li>
-    ))}
-  </ul>
-</div>
+<!-- --- -->
+<!-- import { confianza } from '../data/contenido'; -->
+<!-- --- -->
+<!-- <div class="confianza"> -->
+  <!-- <ul class="wrap"> -->
+    <!-- {confianza.map((c) => ( -->
+      <!-- <li> -->
+        <!-- <strong>{c.dato}</strong> -->
+        <!-- <span>{c.texto}</span> -->
+      <!-- </li> -->
+    <!-- ))} -->
+  <!-- </ul> -->
+<!-- </div> -->
 
-<style>
-  .confianza { background: #fff; border-block: 1px solid #5f3c8b1f; }
-  ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); }
-  li { padding: 1.5rem 1.25rem; display: flex; flex-direction: column; gap: .25rem; }
-  li + li { border-left: 1px solid #5f3c8b1f; }
-  strong { font-family: Fraunces, serif; font-weight: 600; font-size: 1.5rem; color: var(--morado); }
-  span { font-size: .9rem; line-height: 1.4; }
-  @media (max-width: 900px) {
-    ul { grid-template-columns: repeat(2, 1fr); }
-    li:nth-child(3) { border-left: 0; }
-    li:nth-child(n + 3) { border-top: 1px solid #5f3c8b1f; }
-  }
-  @media (max-width: 420px) {
-    li { padding: 1.1rem .75rem; }
-    strong { font-size: 1.2rem; }
-  }
-</style>
+<!-- <style> -->
+  <!-- .confianza { background: #fff; border-block: 1px solid #5f3c8b1f; } -->
+  <!-- ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); } -->
+  <!-- li { padding: 1.5rem 1.25rem; display: flex; flex-direction: column; gap: .25rem; } -->
+  <!-- li + li { border-left: 1px solid #5f3c8b1f; } -->
+  <!-- strong { font-family: Fraunces, serif; font-weight: 600; font-size: 1.5rem; color: var(--morado); } -->
+  <!-- span { font-size: .9rem; line-height: 1.4; } -->
+  <!-- @media (max-width: 900px) { -->
+    <!-- ul { grid-template-columns: repeat(2, 1fr); } -->
+    <!-- li:nth-child(3) { border-left: 0; } -->
+    <!-- li:nth-child(n + 3) { border-top: 1px solid #5f3c8b1f; } -->
+  <!-- } -->
+  <!-- @media (max-width: 420px) { -->
+    <!-- li { padding: 1.1rem .75rem; } -->
+    <!-- strong { font-size: 1.2rem; } -->
+  <!-- } -->
+<!-- </style> -->

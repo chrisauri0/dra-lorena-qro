@@ -2,7 +2,7 @@
 import BotonCita from './BotonCita.astro';
 import { nacimiento } from '../data/contenido';
 ---
-<section class="fondo-oscuro formas" id="nacimiento">
+<section class="fondo-rosa formas" id="nacimiento">
   <div class="wrap">
     <p class="ceja centro">Obstetricia</p>
     <h2 class="centro">Nacimiento respetado</h2>
@@ -19,17 +19,15 @@ import { nacimiento } from '../data/contenido';
       </div>
       <img class="foto" src="/images/957dd1eb7e29.webp" alt="Primer abrazo en la sala de partos" loading="lazy" />
     </div>
-    <div class="centro"><BotonCita variante="invertido" /></div>
+    <div class="centro"><BotonCita /></div>
   </div>
 </section>
 
 <style>
-  h2, h3 { color: #fff; }
-  .ceja { color: var(--rosa); }
-  .intro { color: #d9d6ff; }
+  .intro { color: #3a2a55; }
   .pasos { counter-reset: p; gap: 1.75rem; }
   .pasos > div { position: relative; padding-left: 3.5rem; }
-  .pasos > div::before { counter-increment: p; content: counter(p); position: absolute; left: 0; top: 0; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid #ffffff59; font-family: Fraunces, serif; color: var(--rosa); }
-  .pasos p { color: #cfc9f5; font-size: .95rem; }
-  .foto { box-shadow: 0 24px 60px #00000066; }
+  .pasos > div::before { counter-increment: p; content: counter(p); position: absolute; left: 0; top: 0; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--acento); background: #ffffff80; font-family: Fraunces, serif; color: var(--acento); }
+  .pasos p { color: #3a2a55; font-size: .95rem; }
+  .foto { box-shadow: 0 24px 60px #5a1e4633; }
 </style>

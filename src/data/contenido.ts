@@ -88,19 +88,6 @@ export const servicios = [
   }
 ];
 
-export const evaluaciones = [
-  "Ultrasonido ginecológico y obstétrico",
-  "Colposcopia y papanicolaou",
-  "Cultivos y biopsias"
-];
-
-export const confianza = [
-  { "dato": "CMGO", "texto": "Certificada por el Consejo Mexicano de Ginecología y Obstetricia" },
-  { "dato": "+10 años", "texto": "de experiencia en medicina privada" },
-  { "dato": "Laparoscopía", "texto": "Formación en cirugía ginecológica laparoscópica" },
-  { "dato": "Endocrinología", "texto": "Formación en endocrinología ginecológica" }
-];
-
 export const formacion = [
   {
     "titulo": "Licenciatura en Medicina General",
@@ -132,3 +119,24 @@ export const formacion = [
   }
 ];
 
+
+export const pasosConsulta = [
+  { "titulo": "Agenda tu cita", "texto": "Escríbenos por WhatsApp y te confirmamos el día y la hora de tu consulta." },
+  { "titulo": "Historia clínica", "texto": "Platicamos sobre tu motivo de consulta, tus síntomas, antecedentes y estudios previos." },
+  { "titulo": "Exploración", "texto": "Cuando es necesaria, se realiza una exploración general, mamaria o ginecológica, explicándote cada paso y siempre con tu consentimiento." },
+  { "titulo": "Estudios en consulta", "texto": "Si están indicados: ultrasonido ginecológico u obstétrico, papanicolaou, colposcopia, cultivos o biopsias." },
+  { "titulo": "Diagnóstico y plan", "texto": "Te explico el diagnóstico y las alternativas de tratamiento para decidir en conjunto el plan y su seguimiento." }
+];
+
+export const preparacion = {
+  llevar: [
+    "Estudios, ultrasonidos o resultados previos",
+    "Lista de medicamentos que tomas",
+    "Fecha de tu última menstruación",
+    "Si lo deseas, puedes venir acompañada"
+  ],
+  papanicolaou: [
+    "De preferencia, no estar en tu periodo",
+    "Evitar relaciones sexuales, duchas vaginales, óvulos o cremas vaginales 48 horas antes"
+  ]
+};
