@@ -31,6 +31,6 @@ export const secciones = [
   ["/#consulta", "Consulta"],
   ["/#servicios", "Servicios"],
   ["/#nacimiento", "Nacimiento respetado"],
-  ["/#doctora", "La doctora"],
+  ["/#doctora", "Sobre mi"],
   ["/#ubicacion", "Ubicación"],
 ];

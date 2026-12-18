@@ -6,7 +6,6 @@ import { pasosConsulta, preparacion } from '../data/contenido';
   <div class="wrap">
     <p class="ceja centro">Tu consulta</p>
     <h2 class="centro">¿Cómo es una consulta ginecológica?</h2>
-    <p class="intro centro">Cada consulta se adapta a lo que necesitas. En general, así es una consulta conmigo:</p>
 
     <ol class="proceso">
       {pasosConsulta.map((p, i) => (
@@ -33,7 +32,7 @@ import { pasosConsulta, preparacion } from '../data/contenido';
 </section>
 
 <style>
-  .proceso { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; margin-bottom: 3rem; position: relative; }
+  .proceso { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; margin: 3rem 0; position: relative; }
   .proceso::before { content: ''; position: absolute; top: 1.4rem; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, transparent, #5f3c8b4d 10%, #5f3c8b4d 90%, transparent); z-index: 0; }
   .proceso li { position: relative; z-index: 1; text-align: center; }
   .num { display: inline-grid; place-items: center; width: 2.8rem; height: 2.8rem; margin-bottom: 1rem; border-radius: 50%; background: var(--acento-claro); color: #fff; font-family: Fraunces, serif; font-size: 1.2rem; box-shadow: 0 0 0 6px var(--fondo); }
